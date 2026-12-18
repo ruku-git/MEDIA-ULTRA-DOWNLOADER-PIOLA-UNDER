@@ -1,0 +1,16 @@
+# Build output (node build.mjs) and signed packages (./sign.ps1)
+dist/
+
+# Local editor / assistant settings
+.claude/
+.vscode/
+
+# Tooling
+node_modules/
+.web-extension-id
+.amo-upload-uuid
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

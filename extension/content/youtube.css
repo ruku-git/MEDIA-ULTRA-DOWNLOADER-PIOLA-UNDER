@@ -1,0 +1,219 @@
+/*
+ * Zen Media Downloader — YouTube look.
+ * The button itself uses YouTube's own button-shape classes (copied at runtime from the share
+ * button), so its size, colors, hover and dark mode come from YouTube's stylesheet. The rules here
+ * only place it and theme the shared widgets (tooltip, snackbar, popup menu). Values measured live
+ * on youtube.com (2026-11-29).
+ */
+
+/* ---------------------------------------------------------------- button */
+/*
+ * ytd-menu-renderer stretches its children to 48px (the overflow buttons are 48px tall), while
+ * #top-level-buttons-computed is a 40px row pinned to the top with an 8px bottom margin. Mirror that
+ * box exactly so our button lines up with like/share (youtube.js also copies the live values).
+ */
+.zmd-yt-watch {
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+  flex: 0 0 auto;
+  height: 40px;
+  margin: 0 8px 8px 0; /* 8px gap to the like button, same as between YouTube's own buttons */
+}
+.zmd-yt-host .zmd-yt-btn {
+  cursor: pointer;
+}
+.zmd-yt-host .zmd-yt-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+/* Pressed feedback (YouTube drives its ripple from JS that never sees our isolated button). */
+.zmd-yt-host .zmd-yt-btn:active > [class*="TouchFeedbackShapeHost"] > [class*="TouchFeedbackShapeFill"],
+.zmd-yt-host .zmd-yt-btn:active > .yt-spec-touch-feedback-shape > .yt-spec-touch-feedback-shape__fill {
+  opacity: 0.1;
+}
+.zmd-yt-host[data-zmd-state="ring"] .zmd-yt-arc {
+  transition: stroke-dasharray 0.2s linear;
+}
+
+/* Zero-specificity fallback in case YouTube renames its button classes again. */
+:where(.zmd-yt-btn) {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.05);
+  color: #0f0f0f;
+  font-family: Roboto, Arial, sans-serif;
+}
+:where(.zmd-yt-shorts) :where(.zmd-yt-btn) {
+  width: 48px;
+  height: 48px;
+  border-radius: 24px;
+}
+:where(.zmd-yt-btn:hover) {
+  background: rgba(0, 0, 0, 0.1);
+}
+:where(html[dark]) :where(.zmd-yt-btn) {
+  background: rgba(255, 255, 255, 0.1);
+  color: #f1f1f1;
+}
+:where(html[dark]) :where(.zmd-yt-btn:hover) {
+  background: rgba(255, 255, 255, 0.2);
+}
+:where(.zmd-yt-btn) :where(.zmd-yt-icon) {
+  width: 24px;
+  height: 24px;
+}
+
+/* --------------------------------------------------------------- tooltip */
+/* Same as YouTube's yt-tooltip popover: #606060 @ 90%, Roboto 12/18, 8px padding, 4px radius. */
+.zmd-tip[data-zmd-theme="youtube"] {
+  max-width: 320px;
+  padding: 8px;
+  border-radius: 4px;
+  background: #606060;
+  color: #fff;
+  font: 400 12px/18px Roboto, Arial, sans-serif;
+  letter-spacing: normal;
+  transition: opacity 0.1s ease-out;
+}
+.zmd-tip[data-zmd-theme="youtube"].zmd-tip--visible {
+  opacity: 0.9;
+}
+
+/* ------------------------------------------------------- toast (snackbar) */
+.zmd-toasts[data-zmd-theme="youtube"] {
+  left: 0;
+  right: auto;
+  bottom: 0;
+  transform: none;
+  align-items: flex-start;
+  gap: 0;
+}
+.zmd-toasts[data-zmd-theme="youtube"] .zmd-toast {
+  box-sizing: border-box;
+  min-width: 288px;
+  max-width: min(448px, calc(100vw - 32px));
+  min-height: 48px;
+  margin: 16px;
+  padding: 6px 16px;
+  gap: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  background: #0f0f0f;
+  color: #fff;
+  font: 400 14px/20px Roboto, Arial, sans-serif;
+  box-shadow: 0 0 24px 0 rgba(0, 0, 0, 0.1);
+  transform: translateY(16px);
+}
+.zmd-toasts[data-zmd-theme="youtube"] .zmd-toast.zmd-toast--visible {
+  transform: none;
+}
+.zmd-toasts[data-zmd-theme="youtube"] .zmd-toast__text {
+  padding: 8px 0;
+}
+.zmd-toasts[data-zmd-theme="youtube"] .zmd-toast__action {
+  height: 36px;
+  margin-right: -8px;
+  padding: 0 16px;
+  border-radius: 18px;
+  color: #3ea6ff;
+  font: 500 14px/36px Roboto, Arial, sans-serif;
+}
+.zmd-toasts[data-zmd-theme="youtube"] .zmd-toast__action:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.zmd-toasts[data-zmd-theme="youtube"] .zmd-toast__bar {
+  height: 3px;
+  background: rgba(255, 255, 255, 0.2);
+}
+.zmd-toasts[data-zmd-theme="youtube"] .zmd-toast__fill {
+  background: #f03;
+}
+html[dark] .zmd-toasts[data-zmd-theme="youtube"] .zmd-toast {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: #f1f1f1;
+  color: #0f0f0f;
+}
+html[dark] .zmd-toasts[data-zmd-theme="youtube"] .zmd-toast__action {
+  color: #065fd4;
+}
+html[dark] .zmd-toasts[data-zmd-theme="youtube"] .zmd-toast__action:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+html[dark] .zmd-toasts[data-zmd-theme="youtube"] .zmd-toast__bar {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+/* ------------------------------------------------------------ popup menu */
+/* ytd-menu-popup-renderer: 12px radius, #fff / #282828, 8px vertical padding, 36px rows. */
+.zmd-menu[data-zmd-theme="youtube"] {
+  min-width: 200px;
+  padding: 8px 0;
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
+  color: #0f0f0f;
+  font: 400 14px/20px Roboto, Arial, sans-serif;
+  box-shadow: 0 4px 32px 0 rgba(0, 0, 0, 0.1);
+}
+.zmd-menu[data-zmd-theme="youtube"].zmd-yt-menu--shorts {
+  transform-origin: top right;
+}
+.zmd-menu[data-zmd-theme="youtube"] .zmd-menu__header {
+  padding: 4px 16px 8px;
+  color: #606060;
+  font: 400 12px/18px Roboto, Arial, sans-serif;
+  opacity: 1;
+}
+.zmd-menu[data-zmd-theme="youtube"] .zmd-menu__sep {
+  margin: 8px 0;
+  background: rgba(0, 0, 0, 0.1);
+}
+.zmd-menu[data-zmd-theme="youtube"] .zmd-menu__item {
+  min-height: 36px;
+  padding: 0 16px;
+  gap: 12px;
+  font: 400 14px/20px Roboto, Arial, sans-serif;
+}
+.zmd-menu[data-zmd-theme="youtube"] .zmd-menu__item:hover,
+.zmd-menu[data-zmd-theme="youtube"] .zmd-menu__item:focus-visible {
+  background: rgba(0, 0, 0, 0.1);
+}
+.zmd-menu[data-zmd-theme="youtube"] .zmd-menu__labels {
+  padding: 8px 0;
+}
+.zmd-menu[data-zmd-theme="youtube"] .zmd-menu__badge {
+  margin-left: 16px;
+  color: #606060;
+  font: 400 12px/18px Roboto, Arial, sans-serif;
+  opacity: 1;
+}
+.zmd-menu[data-zmd-theme="youtube"] .zmd-menu__sub {
+  color: #606060;
+  opacity: 1;
+}
+html[dark] .zmd-menu[data-zmd-theme="youtube"] {
+  background: #282828;
+  color: #f1f1f1;
+}
+html[dark] .zmd-menu[data-zmd-theme="youtube"] .zmd-menu__header,
+html[dark] .zmd-menu[data-zmd-theme="youtube"] .zmd-menu__badge,
+html[dark] .zmd-menu[data-zmd-theme="youtube"] .zmd-menu__sub {
+  color: #aaa;
+}
+html[dark] .zmd-menu[data-zmd-theme="youtube"] .zmd-menu__sep {
+  background: rgba(255, 255, 255, 0.2);
+}
+html[dark] .zmd-menu[data-zmd-theme="youtube"] .zmd-menu__item:hover,
+html[dark] .zmd-menu[data-zmd-theme="youtube"] .zmd-menu__item:focus-visible {
+  background: rgba(255, 255, 255, 0.1);
+}

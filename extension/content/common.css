@@ -1,0 +1,185 @@
+/*
+ * Zen Media Downloader — neutral base styles for the shared widgets.
+ * Each site stylesheet overrides these through [data-zmd-theme="<site>"] to look native.
+ */
+
+/* ------------------------------------------------------------- tooltip */
+.zmd-tip {
+  position: fixed;
+  z-index: 2147483646;
+  pointer-events: none;
+  max-width: 280px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: rgba(30, 30, 30, 0.92);
+  color: #fff;
+  font: 500 12px/16px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.12s ease-out;
+}
+.zmd-tip.zmd-tip--visible {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------- toast */
+.zmd-toasts {
+  position: fixed;
+  z-index: 2147483647;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.zmd-toast {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 200px;
+  max-width: min(560px, calc(100vw - 32px));
+  padding: 12px 16px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #222;
+  color: #fff;
+  font: 400 14px/20px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  pointer-events: auto;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.zmd-toast.zmd-toast--visible {
+  opacity: 1;
+  transform: none;
+}
+.zmd-toast__text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.zmd-toast__action {
+  flex: 0 0 auto;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+}
+.zmd-toast__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.15);
+}
+.zmd-toast__fill {
+  height: 100%;
+  width: 0;
+  background: currentColor;
+  transition: width 0.2s linear;
+}
+
+/* ---------------------------------------------------------------- menu */
+.zmd-menu {
+  position: fixed;
+  z-index: 2147483646;
+  min-width: 220px;
+  max-width: min(360px, calc(100vw - 16px));
+  max-height: min(70vh, 520px);
+  overflow-y: auto;
+  padding: 8px 0;
+  border-radius: 12px;
+  background: #282828;
+  color: #f1f1f1;
+  font: 400 14px/20px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transform: scale(0.98);
+  transform-origin: top left;
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+.zmd-menu.zmd-menu--visible {
+  opacity: 1;
+  transform: none;
+}
+.zmd-menu__header {
+  padding: 6px 16px 8px;
+  font-size: 12px;
+  opacity: 0.7;
+}
+.zmd-menu__sep {
+  height: 1px;
+  margin: 8px 0;
+  background: rgba(255, 255, 255, 0.1);
+}
+.zmd-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 36px;
+  padding: 0 16px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.zmd-menu__item:hover,
+.zmd-menu__item:focus-visible {
+  background: rgba(255, 255, 255, 0.1);
+  outline: none;
+}
+.zmd-menu__item:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.zmd-menu__icon {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+}
+.zmd-menu__icon svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+.zmd-menu__labels {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1 1 auto;
+  padding: 6px 0;
+}
+.zmd-menu__sub {
+  font-size: 12px;
+  line-height: 16px;
+  opacity: 0.7;
+}
+.zmd-menu__badge {
+  flex: 0 0 auto;
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+/* ------------------------------------------------------------ helpers */
+@keyframes zmd-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.zmd-spinning {
+  animation: zmd-spin 0.9s linear infinite;
+  transform-origin: 50% 50%;
+}

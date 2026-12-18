@@ -1,0 +1,98 @@
+/*
+ * Zen Media Downloader — TikTok skin.
+ * The download button itself is a clone of TikTok's like-button wrapper (same classes, so the
+ * native size / circle / hover / press states apply); this file only adds what the clone can't
+ * inherit, plus TikTok-style tooltip and toast. Light/dark follows TikTok's
+ * <html data-tux-color-scheme="light|dark"> and its --tux-color* variables.
+ */
+
+/* --------------------------------------------------------------- button */
+.zmd-tt-dl {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.zmd-tt-dl[aria-busy="true"],
+.zmd-tt-dl[aria-busy="true"] * {
+  cursor: progress !important;
+}
+/* Browse modal: the icon circle keeps a right margin meant for the (removed) counter. */
+.zmd-tt-dl [class*="SpanIconWrapper"]:last-child {
+  margin-right: 0 !important;
+  margin-inline-end: 0 !important;
+}
+/* The glyph never takes pointer events, so hover/tooltip always target the button. */
+.zmd-tt-dl svg {
+  pointer-events: none;
+}
+/* Keyboard focus ring like TikTok's action items, also when the clone root is a plain div. */
+.zmd-tt-dl [data-e2e="zmd-download-icon"]:focus-visible,
+.zmd-tt-dl[role="button"]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .zmd-tt-dl .zmd-spinning {
+    animation-duration: 2.4s;
+  }
+}
+
+/* -------------------------------------------------------------- tooltip */
+.zmd-tip[data-zmd-theme="tiktok"] {
+  max-width: 240px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgb(58, 58, 58);
+  color: rgba(255, 255, 255, 0.9);
+  font: 500 14px/20px TikTokFont, Arial, Tahoma, PingFangSC, sans-serif;
+  letter-spacing: 0;
+  box-shadow: 0 5px 26px rgba(0, 0, 0, 0.16);
+  transition: opacity 0.15s ease-out;
+}
+html[data-tux-color-scheme="light"] .zmd-tip[data-zmd-theme="tiktok"] {
+  background: rgba(84, 84, 84, 0.92);
+  color: #fff;
+  box-shadow: 0 5px 26px rgba(0, 0, 0, 0.1);
+}
+
+/* ---------------------------------------------------------------- toast */
+.zmd-toasts[data-zmd-theme="tiktok"] {
+  top: 72px;
+  bottom: auto;
+}
+.zmd-toasts[data-zmd-theme="tiktok"] .zmd-toast {
+  justify-content: center;
+  gap: 12px;
+  min-width: 0;
+  max-width: min(420px, calc(100vw - 32px));
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: rgb(58, 58, 58);
+  color: rgba(255, 255, 255, 0.9);
+  font: 600 15px/20px TikTokFont, Arial, Tahoma, PingFangSC, sans-serif;
+  text-align: center;
+  box-shadow: 0 5px 26px rgba(0, 0, 0, 0.24);
+  transform: translateY(-8px);
+}
+.zmd-toasts[data-zmd-theme="tiktok"] .zmd-toast.zmd-toast--visible {
+  transform: none;
+}
+html[data-tux-color-scheme="light"] .zmd-toasts[data-zmd-theme="tiktok"] .zmd-toast {
+  background: rgba(84, 84, 84, 0.92);
+  color: #fff;
+  box-shadow: none;
+}
+.zmd-toasts[data-zmd-theme="tiktok"] .zmd-toast__text {
+  flex: 0 1 auto;
+}
+.zmd-toasts[data-zmd-theme="tiktok"] .zmd-toast__action {
+  color: var(--tux-colorPrimary, #fe2c55);
+  font-weight: 600;
+}
+.zmd-toasts[data-zmd-theme="tiktok"] .zmd-toast__bar {
+  height: 2px;
+  background: rgba(255, 255, 255, 0.15);
+}
+.zmd-toasts[data-zmd-theme="tiktok"] .zmd-toast__fill {
+  background: var(--tux-colorPrimary, #fe2c55);
+}

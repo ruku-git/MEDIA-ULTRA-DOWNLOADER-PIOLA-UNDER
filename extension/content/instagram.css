@@ -1,0 +1,212 @@
+/*
+ * Zen Media Downloader — Instagram skin.
+ * Values mirror Instagram's own action buttons (verified live): 24px outline icons, 8px padding,
+ * rgb(var(--ig-primary-icon)), hover scale(1.05) / active scale(0.95) with a 0.15s ease-out transition.
+ * Everything inherits IG's light/dark CSS variables.
+ */
+
+/* ------------------------------------------------- action row (posts) */
+/*
+ * The button sits next to the Save button's wrapper, never inside it (that wrapper opens the
+ * "Collections" popover on hover). Post rows are a 2-column grid (actions | save): put ours in the
+ * Save cell too, pushed left by an inline margin-inline-end; `+ *` is IG's Save wrapper.
+ */
+.zmd-ig-btn.zmd-ig-btn--grid {
+  grid-row: 1;
+  grid-column: -2 / -1;
+  justify-self: end;
+}
+.zmd-ig-btn.zmd-ig-btn--grid + * {
+  grid-row: 1;
+  grid-column: -2 / -1;
+}
+/* Flex rows where Save is pushed to the far end: keep ours right next to it. */
+.zmd-ig-btn.zmd-ig-btn--push {
+  margin-inline-start: auto;
+}
+.zmd-ig-btn.zmd-ig-btn--push + * {
+  margin-inline-start: 0 !important;
+}
+
+.zmd-ig-btn {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 8px;
+  border: 0;
+  background: transparent;
+  color: rgb(var(--ig-primary-icon, var(--ig-primary-text, 38, 38, 38)));
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform 0.15s ease-out;
+}
+.zmd-ig-btn:hover {
+  transform: scale(1.05);
+}
+.zmd-ig-btn:active {
+  transform: scale(0.95);
+}
+.zmd-ig-btn:focus-visible {
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px rgb(var(--ig-primary-button, 0, 149, 246));
+}
+.zmd-ig-btn[aria-busy="true"] {
+  cursor: progress;
+  transform: none;
+}
+
+.zmd-ig-btn__icon {
+  display: flex;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+}
+.zmd-ig-btn__icon svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  overflow: visible;
+}
+
+/* ------------------------------------------ Reels viewer action column */
+.zmd-ig-item {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 0 28px;
+  padding: 0;
+}
+.zmd-ig-btn.zmd-ig-btn--col {
+  margin: -8px -8px 0;
+  padding: 8px 8px 0;
+}
+/* Column drawn over the video (narrow windows): white icons like IG's. */
+.zmd-ig-btn.zmd-ig-btn--media {
+  color: rgb(var(--ig-text-on-media, 255, 255, 255));
+  filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.35));
+}
+
+/* ------------------------------------------- Stories header (viewer) */
+/* Sized like IG's mute / pause controls: 32px hit area, 16px white icon. */
+.zmd-ig-btn.zmd-ig-btn--story {
+  padding: 8px;
+  color: #fff;
+}
+.zmd-ig-btn--story .zmd-ig-btn__icon,
+.zmd-ig-btn--story .zmd-ig-btn__icon svg {
+  width: 16px;
+  height: 16px;
+}
+.zmd-ig-btn--story .zmd-ig-btn__icon svg * {
+  stroke-width: 2.75px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zmd-ig-btn {
+    transition: none;
+  }
+  .zmd-ig-btn:hover,
+  .zmd-ig-btn:active {
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------------- tooltip */
+.zmd-tip[data-zmd-theme="instagram"] {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--ig-toast-prism-background-color, rgba(37, 41, 46, 0.95));
+  color: #fff;
+  font: 600 12px/16px var(--font-family-system, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif);
+  letter-spacing: normal;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transform: scale(0.96);
+  transition: opacity 0.12s ease-out, transform 0.12s ease-out;
+}
+.zmd-tip[data-zmd-theme="instagram"].zmd-tip--visible {
+  transform: none;
+}
+html.__fb-dark-mode .zmd-tip[data-zmd-theme="instagram"],
+html.__ig-dark-mode .zmd-tip[data-zmd-theme="instagram"] {
+  background: rgb(var(--ig-elevated-background, 38, 38, 38));
+  color: rgb(var(--ig-primary-text, 245, 245, 245));
+  box-shadow: 0 0 0 1px rgb(var(--ig-elevated-separator, 54, 54, 54)), 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* --------------------------------------------------------------- toast */
+.zmd-toasts[data-zmd-theme="instagram"] {
+  bottom: 24px;
+}
+.zmd-toasts[data-zmd-theme="instagram"] .zmd-toast {
+  min-width: 0;
+  max-width: min(468px, calc(100vw - 32px));
+  gap: 16px;
+  padding: 14px 20px;
+  border-radius: 12px;
+  background: var(--ig-toast-prism-background-color, rgba(37, 41, 46, 0.95));
+  color: #fff;
+  font: 400 14px/18px var(--font-family-system, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.zmd-toasts[data-zmd-theme="instagram"] .zmd-toast__action {
+  font-weight: 600;
+}
+.zmd-toasts[data-zmd-theme="instagram"] .zmd-toast__bar {
+  background: rgba(255, 255, 255, 0.2);
+}
+html.__fb-dark-mode .zmd-toasts[data-zmd-theme="instagram"] .zmd-toast,
+html.__ig-dark-mode .zmd-toasts[data-zmd-theme="instagram"] .zmd-toast {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* ---------------------------------------------- carousel context menu */
+.zmd-menu[data-zmd-theme="instagram"] {
+  min-width: 232px;
+  padding: 8px;
+  border-radius: 16px;
+  background: rgb(var(--ig-elevated-background, 255, 255, 255));
+  color: rgb(var(--ig-primary-text, 0, 0, 0));
+  font: 400 14px/18px var(--font-family-system, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+.zmd-menu[data-zmd-theme="instagram"] .zmd-menu__item {
+  min-height: 44px;
+  gap: 12px;
+  padding: 0 12px;
+  border-radius: 8px;
+}
+.zmd-menu[data-zmd-theme="instagram"] .zmd-menu__item:hover,
+.zmd-menu[data-zmd-theme="instagram"] .zmd-menu__item:focus-visible {
+  background: rgba(var(--ig-primary-text, 0, 0, 0), 0.06);
+}
+.zmd-menu[data-zmd-theme="instagram"] .zmd-menu__header {
+  padding: 6px 12px 6px;
+  color: rgb(var(--ig-secondary-text, 115, 115, 115));
+  font-weight: 600;
+  opacity: 1;
+}
+.zmd-menu[data-zmd-theme="instagram"] .zmd-menu__sub {
+  color: rgb(var(--ig-secondary-text, 115, 115, 115));
+  opacity: 1;
+}
+.zmd-menu[data-zmd-theme="instagram"] .zmd-menu__icon svg {
+  fill: none;
+}
+.zmd-menu[data-zmd-theme="instagram"] .zmd-menu__sep {
+  background: rgb(var(--ig-separator, 219, 219, 219));
+}
+html.__fb-dark-mode .zmd-menu[data-zmd-theme="instagram"],
+html.__ig-dark-mode .zmd-menu[data-zmd-theme="instagram"] {
+  box-shadow: 0 0 0 1px rgb(var(--ig-elevated-separator, 54, 54, 54)), 0 4px 12px rgba(0, 0, 0, 0.4);
+}
